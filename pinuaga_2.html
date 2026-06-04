@@ -1,0 +1,1012 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bodega Pinuaga · Organic Winery · Castilla-La Mancha</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600&family=DM+Sans:wght@300;400;500;600&family=Bebas+Neue&display=swap" rel="stylesheet">
+<style>
+:root {
+  --wine:       #8B2E2E;
+  --wine-dark:  #5C1A1A;
+  --wine-mid:   #A84040;
+  --blush:      #C17B6B;
+  --cream:      #F4EFE4;
+  --warm-white: #FAF7F2;
+  --charcoal:   #1A1A1A;
+  --mid:        #5A4F4F;
+  --muted:      #8A7E7E;
+  --gold:       #C8A96D;
+  --gold-lt:    #E8D5A8;
+  --green:      #3D5A3E;
+}
+
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body { font-family:'DM Sans',sans-serif; background:var(--warm-white); color:var(--charcoal); overflow-x:hidden; }
+
+/* ─── UTILITIES ─── */
+.tag {
+  display:inline-block;
+  font-size:.7rem; letter-spacing:.22em; text-transform:uppercase;
+  color:var(--blush); margin-bottom:.9rem;
+}
+.h1 { font-family:'Cormorant Garamond',serif; font-size:clamp(3.2rem,6vw,6rem); font-weight:300; line-height:1.05; }
+.h2 { font-family:'Cormorant Garamond',serif; font-size:clamp(2.4rem,4vw,4rem); font-weight:300; line-height:1.1; }
+.h3 { font-family:'Cormorant Garamond',serif; font-size:1.6rem; font-weight:600; line-height:1.2; }
+.body { font-size:.95rem; line-height:1.8; color:var(--mid); }
+.btn {
+  display:inline-flex; align-items:center; gap:.6rem;
+  padding:.85rem 2rem; border-radius:2px;
+  font-family:'DM Sans',sans-serif; font-size:.78rem; font-weight:600;
+  letter-spacing:.1em; text-transform:uppercase;
+  text-decoration:none; cursor:pointer; border:none;
+  transition:all .25s;
+}
+.btn-wine { background:var(--wine); color:white; }
+.btn-wine:hover { background:var(--wine-dark); }
+.btn-cream { background:var(--cream); color:var(--wine-dark); }
+.btn-cream:hover { background:var(--gold-lt); }
+.btn-outline { background:transparent; color:white; border:1.5px solid rgba(255,255,255,.45); }
+.btn-outline:hover { background:rgba(255,255,255,.1); }
+.btn-gold { background:var(--gold); color:var(--wine-dark); }
+.btn-gold:hover { background:var(--gold-lt); }
+
+/* ─── REVEAL ─── */
+.reveal { opacity:0; transform:translateY(28px); transition:opacity .75s ease,transform .75s ease; }
+.reveal.up { opacity:1; transform:translateY(0); }
+.d1{transition-delay:.1s} .d2{transition-delay:.2s} .d3{transition-delay:.3s}
+.d4{transition-delay:.4s} .d5{transition-delay:.5s}
+
+/* ─── STICKY BOOK BTN ─── */
+#sticky-book {
+  position:fixed; bottom:2rem; right:2rem; z-index:200;
+  background:var(--wine); color:white;
+  padding:.9rem 1.8rem; border-radius:40px;
+  font-family:'DM Sans',sans-serif; font-size:.78rem; font-weight:600;
+  letter-spacing:.1em; text-transform:uppercase;
+  cursor:pointer; border:none;
+  box-shadow:0 8px 30px rgba(139,46,46,.45);
+  display:flex; align-items:center; gap:.6rem;
+  transition:all .25s;
+}
+#sticky-book:hover { background:var(--wine-dark); transform:translateY(-2px); box-shadow:0 12px 40px rgba(139,46,46,.55); }
+#sticky-book .pulse {
+  width:8px; height:8px; background:var(--gold);
+  border-radius:50%; animation:pulse 1.8s infinite;
+}
+@keyframes pulse {
+  0%,100%{box-shadow:0 0 0 0 rgba(200,169,109,.6)}
+  50%{box-shadow:0 0 0 6px rgba(200,169,109,0)}
+}
+
+/* ─── BOOKING MODAL ─── */
+#modal-overlay {
+  position:fixed; inset:0; z-index:500;
+  background:rgba(26,26,26,.8); backdrop-filter:blur(8px);
+  display:flex; align-items:center; justify-content:center;
+  opacity:0; pointer-events:none; transition:opacity .3s;
+}
+#modal-overlay.open { opacity:1; pointer-events:all; }
+.modal {
+  background:var(--warm-white); max-width:600px; width:90%;
+  border-radius:4px; overflow:hidden;
+  transform:translateY(20px); transition:transform .3s;
+}
+#modal-overlay.open .modal { transform:translateY(0); }
+.modal-img {
+  height:200px;
+  background:url('https://images.unsplash.com/photo-1559519529-0936e4058364?w=1200&q=80') center/cover;
+  position:relative;
+}
+.modal-img::after {
+  content:''; position:absolute; inset:0;
+  background:linear-gradient(to bottom,rgba(139,46,46,.4),rgba(92,26,26,.7));
+}
+.modal-img-text {
+  position:absolute; bottom:1.5rem; left:2rem; z-index:2; color:white;
+}
+.modal-img-text h3 { font-family:'Cormorant Garamond',serif; font-size:1.8rem; font-weight:300; }
+.modal-img-text p { font-size:.8rem; opacity:.8; }
+.modal-close {
+  position:absolute; top:1rem; right:1rem; z-index:3;
+  background:rgba(255,255,255,.2); border:none; color:white;
+  width:32px; height:32px; border-radius:50%; cursor:pointer;
+  font-size:1.1rem; display:flex; align-items:center; justify-content:center;
+}
+.modal-body { padding:2.5rem; }
+.modal-tabs {
+  display:flex; gap:.5rem; margin-bottom:2rem;
+  border-bottom:1px solid rgba(0,0,0,.1); padding-bottom:1rem;
+}
+.modal-tab {
+  padding:.45rem 1rem; border-radius:40px; border:none;
+  font-family:'DM Sans',sans-serif; font-size:.78rem; font-weight:500;
+  cursor:pointer; transition:all .2s;
+  background:transparent; color:var(--muted);
+}
+.modal-tab.active { background:var(--wine); color:white; }
+.modal-fields { display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
+.modal-field { display:flex; flex-direction:column; gap:.4rem; }
+.modal-field.full { grid-column:1/-1; }
+.modal-field label { font-size:.75rem; font-weight:600; letter-spacing:.06em; text-transform:uppercase; color:var(--mid); }
+.modal-field input, .modal-field select {
+  padding:.75rem 1rem; border:1px solid rgba(0,0,0,.12); border-radius:2px;
+  font-family:'DM Sans',sans-serif; font-size:.9rem;
+  background:white; outline:none; transition:border .2s;
+}
+.modal-field input:focus, .modal-field select:focus { border-color:var(--wine); }
+.modal-footer { margin-top:1.5rem; display:flex; justify-content:space-between; align-items:center; }
+.modal-note { font-size:.78rem; color:var(--muted); }
+
+/* ─── NAV ─── */
+nav {
+  position:fixed; top:0; left:0; right:0; z-index:100;
+  display:flex; justify-content:space-between; align-items:center;
+  padding:1.2rem 4rem;
+  transition:all .4s;
+}
+nav.scrolled {
+  background:rgba(250,247,242,.95); backdrop-filter:blur(16px);
+  border-bottom:1px solid rgba(139,46,46,.1);
+  padding:.9rem 4rem;
+}
+.nav-logo {
+  font-family:'Bebas Neue',cursive; font-size:1.5rem;
+  letter-spacing:.14em; text-decoration:none;
+  transition:color .3s;
+}
+nav:not(.scrolled) .nav-logo { color:white; }
+nav.scrolled .nav-logo { color:var(--wine); }
+.nav-links { display:flex; gap:2rem; list-style:none; align-items:center; }
+.nav-links a {
+  font-size:.78rem; font-weight:500; letter-spacing:.08em;
+  text-transform:uppercase; text-decoration:none;
+  transition:color .3s;
+}
+nav:not(.scrolled) .nav-links a { color:rgba(255,255,255,.8); }
+nav:not(.scrolled) .nav-links a:hover { color:white; }
+nav.scrolled .nav-links a { color:var(--charcoal); }
+nav.scrolled .nav-links a:hover { color:var(--wine); }
+.nav-book {
+  background:var(--wine); color:white !important;
+  padding:.55rem 1.4rem; border-radius:2px;
+  cursor:pointer; border:none;
+  font-family:'DM Sans',sans-serif; font-size:.78rem; font-weight:600;
+  letter-spacing:.1em; text-transform:uppercase;
+}
+nav:not(.scrolled) .nav-book { background:rgba(255,255,255,.2); border:1.5px solid rgba(255,255,255,.45); }
+
+/* ─── HERO ─── */
+#hero {
+  height:100vh; min-height:680px;
+  position:relative; overflow:hidden;
+  display:flex; align-items:flex-end;
+}
+.hero-bg {
+  position:absolute; inset:0;
+  background:url('https://images.unsplash.com/photo-1506377247377-2a5b3b417ebb?w=1800&q=85') center/cover no-repeat;
+}
+.hero-overlay {
+  position:absolute; inset:0;
+  background:linear-gradient(
+    120deg,
+    rgba(92,26,26,.82) 0%,
+    rgba(92,26,26,.55) 45%,
+    rgba(26,26,26,.2) 100%
+  );
+}
+.hero-content {
+  position:relative; z-index:2;
+  padding:0 5rem 7rem;
+  max-width:780px;
+}
+.hero-eyebrow {
+  font-size:.72rem; letter-spacing:.28em; text-transform:uppercase;
+  color:var(--gold-lt); margin-bottom:1.2rem;
+  display:flex; align-items:center; gap:.8rem;
+}
+.hero-eyebrow::before { content:''; display:block; width:32px; height:1px; background:var(--gold); }
+.hero-content .h1 { color:white; margin-bottom:1.5rem; }
+.hero-content .h1 em { color:var(--gold-lt); font-style:italic; }
+.hero-tagline {
+  font-family:'Cormorant Garamond',serif; font-style:italic;
+  font-size:1.2rem; color:rgba(255,255,255,.75);
+  line-height:1.65; max-width:480px; margin-bottom:2.5rem;
+}
+.hero-ctas { display:flex; gap:1rem; flex-wrap:wrap; }
+.hero-scroll {
+  position:absolute; right:4rem; bottom:3.5rem; z-index:2;
+  display:flex; flex-direction:column; align-items:center; gap:.5rem;
+  color:rgba(255,255,255,.5); font-size:.7rem; letter-spacing:.2em;
+  text-transform:uppercase;
+}
+.scroll-line {
+  width:1px; height:50px;
+  background:linear-gradient(to bottom,rgba(255,255,255,.5),transparent);
+  animation:scroll-anim 2s ease-in-out infinite;
+}
+@keyframes scroll-anim { 0%,100%{transform:scaleY(1);transform-origin:top} 50%{transform:scaleY(.5);transform-origin:top} }
+.hero-stats {
+  position:absolute; right:4rem; top:50%;
+  transform:translateY(-50%); z-index:2;
+  display:flex; flex-direction:column; gap:.8rem;
+}
+.hero-stat {
+  background:rgba(255,255,255,.1); backdrop-filter:blur(8px);
+  border:1px solid rgba(255,255,255,.15);
+  padding:1rem 1.4rem; border-radius:2px; text-align:center;
+}
+.hero-stat-num {
+  font-family:'Bebas Neue',cursive; font-size:2rem;
+  color:var(--gold-lt); letter-spacing:.05em; line-height:1;
+}
+.hero-stat-label { font-size:.68rem; color:rgba(255,255,255,.6); letter-spacing:.12em; text-transform:uppercase; }
+
+/* ─── MARQUEE ─── */
+.marquee-wrap { background:var(--gold); padding:.9rem 0; overflow:hidden; white-space:nowrap; }
+.marquee-inner { display:inline-block; animation:marquee 22s linear infinite; }
+.marquee-inner span { font-family:'Bebas Neue',cursive; font-size:1rem; letter-spacing:.18em; color:var(--wine-dark); margin:0 2rem; }
+@keyframes marquee { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+
+/* ─── STORY ─── */
+#story {
+  display:grid; grid-template-columns:1fr 1fr;
+  min-height:90vh;
+}
+.story-visual {
+  position:relative; overflow:hidden;
+}
+.story-img {
+  width:100%; height:100%; min-height:600px;
+  object-fit:cover; display:block;
+  transition:transform 8s ease;
+}
+.story-visual:hover .story-img { transform:scale(1.04); }
+.story-img-caption {
+  position:absolute; bottom:2rem; left:2rem;
+  background:rgba(92,26,26,.85); backdrop-filter:blur(4px);
+  color:white; padding:.8rem 1.2rem; border-radius:2px;
+  font-size:.78rem; line-height:1.4;
+}
+.story-img-caption strong { color:var(--gold-lt); display:block; font-size:.68rem; letter-spacing:.15em; text-transform:uppercase; margin-bottom:.2rem; }
+.story-text {
+  padding:6rem 5rem; display:flex; flex-direction:column; justify-content:center;
+  background:var(--cream);
+}
+.story-text .h2 { margin-bottom:1.5rem; }
+.story-text .body { margin-bottom:1.5rem; max-width:480px; }
+.story-family-names {
+  margin-top:2.5rem; padding-top:2rem;
+  border-top:1px solid rgba(139,46,46,.15);
+}
+.story-family-names p { font-size:.72rem; letter-spacing:.2em; text-transform:uppercase; color:var(--blush); margin-bottom:.6rem; }
+.story-family-names h4 {
+  font-family:'Cormorant Garamond',serif; font-size:1.3rem;
+  font-style:italic; color:var(--wine-dark);
+}
+
+/* ─── SUSTAINABILITY ─── */
+#sustainability {
+  background:var(--green);
+  color:white; padding:7rem 5rem;
+}
+.sus-grid {
+  display:grid; grid-template-columns:1fr 1.6fr;
+  gap:6rem; align-items:center;
+}
+.sus-left .h2 { color:white; margin-bottom:1.5rem; }
+.sus-left .body { color:rgba(255,255,255,.65); margin-bottom:2rem; }
+.sus-tag { color:rgba(200,230,200,.7); }
+.sus-pillars {
+  display:grid; grid-template-columns:1fr 1fr;
+  gap:1.5rem;
+}
+.sus-pillar {
+  background:rgba(255,255,255,.07);
+  border:1px solid rgba(255,255,255,.1);
+  padding:2rem 1.8rem; border-radius:3px;
+  transition:background .3s;
+}
+.sus-pillar:hover { background:rgba(255,255,255,.13); }
+.sus-icon { font-size:2rem; margin-bottom:1rem; }
+.sus-pillar h4 { font-family:'Cormorant Garamond',serif; font-size:1.15rem; font-weight:600; margin-bottom:.6rem; }
+.sus-pillar p { font-size:.85rem; line-height:1.65; color:rgba(255,255,255,.6); }
+.sus-cert {
+  margin-top:2.5rem; display:flex; align-items:center; gap:1rem;
+  padding:1.2rem 1.5rem;
+  background:rgba(255,255,255,.08);
+  border-left:3px solid var(--gold);
+  border-radius:0 2px 2px 0;
+}
+.sus-cert p { font-size:.85rem; color:rgba(255,255,255,.7); line-height:1.5; }
+.sus-cert strong { color:white; }
+
+/* ─── PHOTO GALLERY ─── */
+#gallery {
+  display:grid;
+  grid-template-columns: 1.4fr 1fr 1fr;
+  grid-template-rows: 340px 340px;
+  gap:4px;
+}
+.gal-item { overflow:hidden; position:relative; cursor:pointer; }
+.gal-item img {
+  width:100%; height:100%; object-fit:cover;
+  transition:transform .6s ease;
+  display:block;
+}
+.gal-item:hover img { transform:scale(1.06); }
+.gal-item:first-child { grid-row:1/3; }
+.gal-overlay {
+  position:absolute; inset:0;
+  background:linear-gradient(to top,rgba(92,26,26,.7) 0%,transparent 50%);
+  opacity:0; transition:opacity .4s;
+  display:flex; align-items:flex-end; padding:1.5rem;
+}
+.gal-item:hover .gal-overlay { opacity:1; }
+.gal-overlay span {
+  font-family:'Cormorant Garamond',serif; font-style:italic;
+  color:white; font-size:1rem;
+}
+
+/* ─── EXPERIENCES ─── */
+#experiences { padding:7rem 5rem; }
+.exp-intro { max-width:600px; margin-bottom:5rem; }
+.exp-intro .h2 { margin-bottom:1.2rem; }
+.exp-cards {
+  display:grid; grid-template-columns:repeat(3,1fr);
+  gap:2rem;
+}
+.exp-card {
+  border-radius:3px; overflow:hidden;
+  box-shadow:0 4px 30px rgba(0,0,0,.08);
+  transition:transform .35s, box-shadow .35s;
+  cursor:pointer;
+}
+.exp-card:hover { transform:translateY(-6px); box-shadow:0 16px 50px rgba(0,0,0,.14); }
+.exp-card-img {
+  height:240px; position:relative; overflow:hidden;
+}
+.exp-card-img img { width:100%; height:100%; object-fit:cover; transition:transform .5s; display:block; }
+.exp-card:hover .exp-card-img img { transform:scale(1.06); }
+.exp-card-badge {
+  position:absolute; top:1rem; left:1rem;
+  background:var(--wine); color:white;
+  font-size:.68rem; font-weight:600; letter-spacing:.1em;
+  text-transform:uppercase; padding:.35rem .8rem; border-radius:40px;
+}
+.exp-card-body { padding:2rem; background:white; }
+.exp-num { font-family:'Bebas Neue',cursive; font-size:.9rem; letter-spacing:.15em; color:var(--gold); margin-bottom:.3rem; }
+.exp-card-body .h3 { color:var(--wine-dark); margin-bottom:.8rem; }
+.exp-card-body .body { font-size:.88rem; }
+.exp-card-footer {
+  padding:1.2rem 2rem; background:var(--cream);
+  display:flex; justify-content:space-between; align-items:center;
+}
+.exp-price { font-family:'Cormorant Garamond',serif; font-size:1.1rem; color:var(--wine); }
+.exp-price span { font-size:.78rem; color:var(--muted); }
+.btn-sm { padding:.55rem 1.3rem; font-size:.72rem; }
+
+/* ─── VISIT INFO ─── */
+#visit {
+  background:var(--charcoal); color:white;
+  display:grid; grid-template-columns:1.2fr 1fr;
+}
+.visit-img { position:relative; overflow:hidden; min-height:500px; }
+.visit-img img { width:100%; height:100%; object-fit:cover; display:block; }
+.visit-img::after {
+  content:''; position:absolute; inset:0;
+  background:linear-gradient(to right,transparent 60%,var(--charcoal));
+}
+.visit-content {
+  padding:6rem 5rem; display:flex;
+  flex-direction:column; justify-content:center;
+}
+.visit-content .tag { color:var(--gold); }
+.visit-content .h2 { color:white; margin-bottom:2rem; }
+.visit-items { display:flex; flex-direction:column; gap:1.8rem; margin-bottom:2.5rem; }
+.visit-item { display:flex; gap:1.2rem; }
+.visit-icon {
+  width:42px; height:42px; border-radius:50%;
+  background:rgba(200,169,109,.15);
+  display:flex; align-items:center; justify-content:center;
+  font-size:1.1rem; flex-shrink:0;
+}
+.visit-item-text h4 { font-size:.9rem; font-weight:600; color:white; margin-bottom:.3rem; }
+.visit-item-text p { font-size:.85rem; color:rgba(255,255,255,.55); line-height:1.6; }
+.visit-map-link {
+  display:inline-flex; align-items:center; gap:.6rem;
+  font-size:.78rem; color:var(--gold); text-decoration:none;
+  letter-spacing:.08em; text-transform:uppercase;
+  border-bottom:1px solid rgba(200,169,109,.3); padding-bottom:.3rem;
+  transition:border-color .2s;
+}
+.visit-map-link:hover { border-color:var(--gold); }
+
+/* ─── TESTIMONIALS ─── */
+#testimonials { padding:7rem 5rem; background:var(--cream); }
+.test-header { text-align:center; max-width:540px; margin:0 auto 4rem; }
+.test-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:2rem; }
+.test-card {
+  background:white; padding:2.5rem; border-radius:3px;
+  box-shadow:0 2px 20px rgba(0,0,0,.06);
+  position:relative;
+}
+.test-card::before {
+  content:'"'; font-family:'Cormorant Garamond',serif;
+  font-size:6rem; color:var(--blush); opacity:.2;
+  position:absolute; top:-.5rem; left:1.5rem;
+  line-height:1;
+}
+.test-stars { color:var(--gold); font-size:.9rem; margin-bottom:1rem; letter-spacing:.1em; }
+.test-text { font-family:'Cormorant Garamond',serif; font-style:italic; font-size:1.05rem; line-height:1.65; color:var(--mid); margin-bottom:1.5rem; }
+.test-author { display:flex; align-items:center; gap:.8rem; }
+.test-avatar {
+  width:38px; height:38px; border-radius:50%;
+  background:var(--blush); overflow:hidden;
+  display:flex; align-items:center; justify-content:center;
+  font-size:1rem; color:white; font-weight:600;
+}
+.test-author-name { font-size:.85rem; font-weight:600; }
+.test-author-detail { font-size:.75rem; color:var(--muted); }
+
+/* ─── BOOK SECTION ─── */
+#book {
+  position:relative; overflow:hidden;
+  display:grid; grid-template-columns:1fr 1fr;
+  min-height:70vh;
+}
+.book-img {
+  background:url('https://images.unsplash.com/photo-1474722883778-792e7990302f?w=1200&q=80') center/cover;
+  position:relative;
+}
+.book-img::after {
+  content:''; position:absolute; inset:0;
+  background:linear-gradient(to right,transparent,rgba(250,247,242,1));
+}
+.book-content {
+  background:var(--warm-white);
+  padding:6rem 5rem; display:flex;
+  flex-direction:column; justify-content:center;
+}
+.book-content .h2 { margin-bottom:.8rem; }
+.book-content .body { margin-bottom:2.5rem; max-width:420px; }
+.book-options { display:flex; flex-direction:column; gap:1rem; margin-bottom:2rem; }
+.book-option {
+  display:flex; align-items:center; gap:1rem; padding:1.2rem 1.5rem;
+  background:white; border:1.5px solid transparent; border-radius:3px;
+  cursor:pointer; transition:all .25s;
+  box-shadow:0 2px 12px rgba(0,0,0,.06);
+}
+.book-option:hover, .book-option.selected {
+  border-color:var(--wine); box-shadow:0 4px 20px rgba(139,46,46,.15);
+}
+.book-option-icon { font-size:1.5rem; }
+.book-option-text h4 { font-size:.9rem; font-weight:600; margin-bottom:.2rem; }
+.book-option-text p { font-size:.8rem; color:var(--muted); }
+.book-btn-group { display:flex; gap:1rem; }
+
+/* ─── FOOTER ─── */
+footer {
+  background:var(--charcoal); color:rgba(255,255,255,.45);
+  padding:4rem 5rem 2.5rem;
+}
+.footer-grid {
+  display:grid; grid-template-columns:2fr 1fr 1fr 1fr;
+  gap:4rem; margin-bottom:3rem;
+  padding-bottom:3rem;
+  border-bottom:1px solid rgba(255,255,255,.08);
+}
+.footer-brand .nav-logo { color:var(--wine); font-size:1.8rem; display:block; margin-bottom:1rem; }
+.footer-brand p { font-size:.85rem; line-height:1.7; color:rgba(255,255,255,.4); max-width:280px; }
+.footer-col h5 {
+  font-size:.72rem; font-weight:600; letter-spacing:.18em;
+  text-transform:uppercase; color:rgba(255,255,255,.65);
+  margin-bottom:1.2rem;
+}
+.footer-col ul { list-style:none; display:flex; flex-direction:column; gap:.7rem; }
+.footer-col a { font-size:.85rem; color:rgba(255,255,255,.4); text-decoration:none; transition:color .2s; }
+.footer-col a:hover { color:var(--blush); }
+.footer-bottom { display:flex; justify-content:space-between; align-items:center; font-size:.78rem; }
+.footer-social { display:flex; gap:1.2rem; }
+.footer-social a { color:rgba(255,255,255,.35); text-decoration:none; font-size:.78rem; letter-spacing:.08em; text-transform:uppercase; transition:color .2s; }
+.footer-social a:hover { color:var(--blush); }
+
+/* ─── RESPONSIVE ─── */
+@media(max-width:960px){
+  nav { padding:1rem 1.5rem; }
+  .nav-links li:not(:last-child) { display:none; }
+  #hero { min-height:100svh; }
+  .hero-content { padding:0 1.5rem 6rem; }
+  .hero-stats { display:none; }
+  #story, #visit, #book { grid-template-columns:1fr; }
+  .story-visual { min-height:350px; }
+  .story-text, .visit-content, .book-content { padding:4rem 1.5rem; }
+  .book-img { min-height:300px; }
+  .book-img::after { background:linear-gradient(to bottom,transparent,rgba(250,247,242,1)); }
+  #sustainability { padding:4rem 1.5rem; }
+  .sus-grid { grid-template-columns:1fr; gap:3rem; }
+  .sus-pillars { grid-template-columns:1fr; }
+  #gallery { grid-template-columns:1fr 1fr; grid-template-rows:200px 200px 200px; }
+  .gal-item:first-child { grid-row:auto; }
+  #experiences, #testimonials { padding:4rem 1.5rem; }
+  .exp-cards, .test-grid { grid-template-columns:1fr; }
+  .footer-grid { grid-template-columns:1fr 1fr; gap:2rem; }
+  footer { padding:3rem 1.5rem 2rem; }
+  .footer-bottom { flex-direction:column; gap:1rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- STICKY BOOK -->
+<button id="sticky-book" onclick="openModal()">
+  <span class="pulse"></span>
+  Book a Visit
+</button>
+
+<!-- BOOKING MODAL -->
+<div id="modal-overlay" onclick="closeModalOutside(event)">
+  <div class="modal">
+    <div class="modal-img">
+      <button class="modal-close" onclick="closeModal()">✕</button>
+      <div class="modal-img-text">
+        <h3>Reserve Your Experience</h3>
+        <p>Castilla-La Mancha · 1h from Madrid</p>
+      </div>
+    </div>
+    <div class="modal-body">
+      <div class="modal-tabs">
+        <button class="modal-tab active" onclick="selectTab(this)">Secret Table</button>
+        <button class="modal-tab" onclick="selectTab(this)">Sobremesa Club</button>
+        <button class="modal-tab" onclick="selectTab(this)">Strangers Connect</button>
+        <button class="modal-tab" onclick="selectTab(this)">Vineyard Tour</button>
+      </div>
+      <div class="modal-fields">
+        <div class="modal-field">
+          <label>First Name</label>
+          <input type="text" placeholder="María">
+        </div>
+        <div class="modal-field">
+          <label>Last Name</label>
+          <input type="text" placeholder="García">
+        </div>
+        <div class="modal-field">
+          <label>Email</label>
+          <input type="email" placeholder="maria@example.com">
+        </div>
+        <div class="modal-field">
+          <label>Phone</label>
+          <input type="tel" placeholder="+34 600 000 000">
+        </div>
+        <div class="modal-field">
+          <label>Preferred Date</label>
+          <input type="date">
+        </div>
+        <div class="modal-field">
+          <label>Guests</label>
+          <select>
+            <option>1 guest</option>
+            <option>2 guests</option>
+            <option selected>3–5 guests</option>
+            <option>6–10 guests</option>
+            <option>Group (10+)</option>
+          </select>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <p class="modal-note">🔒 No payment now · Free cancellation</p>
+        <button class="btn btn-wine" onclick="closeModal()">Request Booking →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#" class="nav-logo">Pinuaga</a>
+  <ul class="nav-links">
+    <li><a href="#story">Our Story</a></li>
+    <li><a href="#sustainability">Sustainability</a></li>
+    <li><a href="#experiences">Experiences</a></li>
+    <li><a href="#visit">Visit</a></li>
+    <li><button class="nav-book" onclick="openModal()">Book a Visit</button></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">Organic Winery · Castilla-La Mancha · Since 1960</p>
+    <h1 class="h1">Where the Land<br>Becomes <em>Wine</em></h1>
+    <p class="hero-tagline">A family estate one hour from Madrid, producing organic Cencibel wines and curating unforgettable vineyard experiences since 1960.</p>
+    <div class="hero-ctas">
+      <button class="btn btn-cream" onclick="openModal()">
+        🍷 Book a Visit
+      </button>
+      <a href="#experiences" class="btn btn-outline">Explore Experiences</a>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="hero-stat">
+      <div class="hero-stat-num">60+</div>
+      <div class="hero-stat-label">Years of craft</div>
+    </div>
+    <div class="hero-stat">
+      <div class="hero-stat-num">1h</div>
+      <div class="hero-stat-label">From Madrid</div>
+    </div>
+    <div class="hero-stat">
+      <div class="hero-stat-num">100%</div>
+      <div class="hero-stat-label">Organic</div>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-inner">
+    <span>Day Trip from Madrid</span><span>·</span><span>Golden Hour Picnic</span><span>·</span><span>Organic Cencibel</span><span>·</span><span>Hidden Gem near Toledo</span><span>·</span><span>Family Estate since 1960</span><span>·</span><span>Terroir-Driven</span><span>·</span><span>Day Trip from Madrid</span><span>·</span><span>Golden Hour Picnic</span><span>·</span><span>Organic Cencibel</span><span>·</span><span>Hidden Gem near Toledo</span><span>·</span><span>Family Estate since 1960</span><span>·</span><span>Terroir-Driven</span><span>·</span>
+  </div>
+</div>
+
+<!-- STORY -->
+<section id="story">
+  <div class="story-visual">
+    <img class="story-img" src="https://images.unsplash.com/photo-1516594798947-e65505dbb29d?w=900&q=80" alt="Vineyard at Bodega Pinuaga">
+    <div class="story-img-caption">
+      <strong>The Pinuaga Vineyard</strong>
+      Castilla-La Mancha, Spain · Est. 1960
+    </div>
+  </div>
+  <div class="story-text">
+    <p class="tag reveal">Our Story</p>
+    <h2 class="h2 reveal">Six Decades of<br>Honest Winemaking</h2>
+    <p class="body reveal">Bodega Pinuaga was born in 1960 from a single belief: the land speaks, and we listen. For over sixty years, our family has tended the same Cencibel vines in the heart of Castilla-La Mancha — the same variety that gives Tempranillo its soul.</p>
+    <p class="body reveal d2">We grow organically. We intervene minimally. We bottle what the earth gives us, nothing more. Every vintage is a conversation with the terroir — shaped by altitude, by clay soils, and by seasons that never repeat themselves.</p>
+    <p class="body reveal d3">Today, we invite you to be part of that story. Not just to taste the wine, but to walk the vineyard, feel the sun at golden hour, and share a table with strangers who won't be strangers for long.</p>
+    <div class="story-family-names reveal d4">
+      <p>The people behind the wine</p>
+      <h4>The Pinuaga Family · Winemakers &amp; Hosts</h4>
+    </div>
+  </div>
+</section>
+
+<!-- SUSTAINABILITY -->
+<section id="sustainability">
+  <div class="sus-grid">
+    <div class="sus-left">
+      <p class="tag sus-tag reveal">Sustainability</p>
+      <h2 class="h2 reveal">Good Wine Starts<br>With Good Land</h2>
+      <p class="body reveal" style="color:rgba(255,255,255,.65)">Our organic certification isn't a label — it's a commitment. We farm the way our grandparents did: without synthetic chemicals, with deep respect for the ecosystem that makes our wines possible.</p>
+      <div class="sus-cert reveal d2">
+        <span style="font-size:1.4rem">🌿</span>
+        <p><strong>Certified Organic</strong> — All our vineyards are farmed without pesticides or herbicides, using natural cover crops and compost to restore soil health every season.</p>
+      </div>
+    </div>
+    <div class="sus-pillars">
+      <div class="sus-pillar reveal d1">
+        <div class="sus-icon">☀️</div>
+        <h4>Solar Energy</h4>
+        <p>Our winery runs on renewable solar power. We've cut our carbon footprint by 60% since 2018.</p>
+      </div>
+      <div class="sus-pillar reveal d2">
+        <div class="sus-icon">💧</div>
+        <h4>Water Stewardship</h4>
+        <p>Drip irrigation and rainwater harvesting mean we use 40% less water than conventional vineyards.</p>
+      </div>
+      <div class="sus-pillar reveal d3">
+        <div class="sus-icon">🌱</div>
+        <h4>Soil Biodiversity</h4>
+        <p>Cover crops, insect hotels, and zero herbicides let our soils teem with the life that feeds our vines.</p>
+      </div>
+      <div class="sus-pillar reveal d4">
+        <div class="sus-icon">♻️</div>
+        <h4>Zero-Waste Cellar</h4>
+        <p>Grape skins become compost. Glass is recycled. Our packaging is plastic-free and FSC certified.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<div id="gallery">
+  <div class="gal-item">
+    <img src="https://images.unsplash.com/photo-1506377247377-2a5b3b417ebb?w=800&q=80" alt="Vineyard at sunset">
+    <div class="gal-overlay"><span>Golden hour in the vineyard</span></div>
+  </div>
+  <div class="gal-item">
+    <img src="https://images.unsplash.com/photo-1474722883778-792e7990302f?w=600&q=80" alt="Wine tasting">
+    <div class="gal-overlay"><span>Tasting our organic wines</span></div>
+  </div>
+  <div class="gal-item">
+    <img src="https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?w=600&q=80" alt="Wine cellar">
+    <div class="gal-overlay"><span>The Pinuaga cellar</span></div>
+  </div>
+  <div class="gal-item">
+    <img src="https://images.unsplash.com/photo-1559519529-0936e4058364?w=600&q=80" alt="Vineyard landscape">
+    <div class="gal-overlay"><span>Castilla-La Mancha landscapes</span></div>
+  </div>
+  <div class="gal-item">
+    <img src="https://images.unsplash.com/photo-1528823872057-9c018a7a7553?w=600&q=80" alt="Outdoor dining">
+    <div class="gal-overlay"><span>Long-table vineyard dinner</span></div>
+  </div>
+</div>
+
+<!-- EXPERIENCES -->
+<section id="experiences">
+  <div class="exp-intro">
+    <p class="tag reveal">Experiences</p>
+    <h2 class="h2 reveal">Come for the Wine.<br>Stay for the Moment.</h2>
+    <p class="body reveal">We've reimagined what a winery visit can be — because the best wine experiences are the ones that bring people together. Choose yours below.</p>
+  </div>
+  <div class="exp-cards">
+    <div class="exp-card reveal">
+      <div class="exp-card-img">
+        <img src="https://images.unsplash.com/photo-1528823872057-9c018a7a7553?w=600&q=80" alt="Secret Table">
+        <span class="exp-card-badge">Limited · Exclusive</span>
+      </div>
+      <div class="exp-card-body">
+        <div class="exp-num">01</div>
+        <h3 class="h3">The Pinuaga Secret Table</h3>
+        <p class="body">A mystery invitation arrives. A curated box. The location is revealed only on the day. Guests gather at golden hour for a sunset picnic in the vineyard — with selected micro-influencers and fellow adventurers.</p>
+      </div>
+      <div class="exp-card-footer">
+        <div class="exp-price">From €65 <span>/ person</span></div>
+        <button class="btn btn-wine btn-sm" onclick="openModal()">Reserve</button>
+      </div>
+    </div>
+    <div class="exp-card reveal d2">
+      <div class="exp-card-img">
+        <img src="https://images.unsplash.com/photo-1559519529-0936e4058364?w=600&q=80" alt="Sobremesa Club">
+        <span class="exp-card-badge">Monthly · Themed</span>
+      </div>
+      <div class="exp-card-body">
+        <div class="exp-num">02</div>
+        <h3 class="h3">La Sobremesa Club</h3>
+        <p class="body">A long-table vineyard dinner, limited to 20–30 guests, inspired by Spanish sobremesa culture — the art of lingering after the meal. New theme each month. Menu crafted around our organic wines.</p>
+      </div>
+      <div class="exp-card-footer">
+        <div class="exp-price">From €85 <span>/ person</span></div>
+        <button class="btn btn-wine btn-sm" onclick="openModal()">Reserve</button>
+      </div>
+    </div>
+    <div class="exp-card reveal d3">
+      <div class="exp-card-img">
+        <img src="https://images.unsplash.com/photo-1516594798947-e65505dbb29d?w=600&q=80" alt="Where Strangers Connect">
+        <span class="exp-card-badge">Personalised · Social</span>
+      </div>
+      <div class="exp-card-body">
+        <div class="exp-num">03</div>
+        <h3 class="h3">Where Strangers Connect</h3>
+        <p class="body">Fill out a short profile. Get matched with like-minded guests. Show up and enjoy a fully personalised day — activities, food, and wine curated to who you are and who you're about to meet.</p>
+      </div>
+      <div class="exp-card-footer">
+        <div class="exp-price">From €55 <span>/ person</span></div>
+        <button class="btn btn-wine btn-sm" onclick="openModal()">Reserve</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VISIT INFO -->
+<section id="visit">
+  <div class="visit-img">
+    <img src="https://images.unsplash.com/photo-1506377247377-2a5b3b417ebb?w=900&q=80" alt="Getting to Pinuaga">
+  </div>
+  <div class="visit-content">
+    <p class="tag reveal">Plan Your Visit</p>
+    <h2 class="h2 reveal" style="color:white">Everything You<br>Need to Know</h2>
+    <div class="visit-items reveal d2">
+      <div class="visit-item">
+        <div class="visit-icon">📍</div>
+        <div class="visit-item-text">
+          <h4>Location</h4>
+          <p>Castilla-La Mancha, Spain. 1 hour from Madrid, 1 hour from Toledo. Free parking on-site.</p>
+        </div>
+      </div>
+      <div class="visit-item">
+        <div class="visit-icon">🕐</div>
+        <div class="visit-item-text">
+          <h4>Opening Hours</h4>
+          <p>Tuesday–Sunday, 10:00–20:00. Last tasting at 18:30. Closed Mondays.</p>
+        </div>
+      </div>
+      <div class="visit-item">
+        <div class="visit-icon">🍽️</div>
+        <div class="visit-item-text">
+          <h4>Food &amp; Wine</h4>
+          <p>All tastings include organic wine pairings. Picnic baskets available on request. Vegetarian options always available.</p>
+        </div>
+      </div>
+      <div class="visit-item">
+        <div class="visit-icon">📞</div>
+        <div class="visit-item-text">
+          <h4>Contact</h4>
+          <p>+34 925 000 000 · hola@pinuaga.es<br>Groups &amp; private events welcome.</p>
+        </div>
+      </div>
+    </div>
+    <a href="#" class="visit-map-link reveal d3">
+      📌 View on Google Maps →
+    </a>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="test-header">
+    <p class="tag reveal">What Guests Say</p>
+    <h2 class="h2 reveal">Real Stories,<br>Real Moments</h2>
+  </div>
+  <div class="test-grid">
+    <div class="test-card reveal">
+      <div class="test-stars">★★★★★</div>
+      <p class="test-text">The Secret Table was unlike anything I've done near Madrid. We arrived not knowing what to expect and left with three new friends and a bottle of the best organic Tempranillo I've ever tasted.</p>
+      <div class="test-author">
+        <div class="test-avatar">L</div>
+        <div>
+          <div class="test-author-name">Lucía M.</div>
+          <div class="test-author-detail">Madrid · Secret Table guest</div>
+        </div>
+      </div>
+    </div>
+    <div class="test-card reveal d2">
+      <div class="test-stars">★★★★★</div>
+      <p class="test-text">La Sobremesa Club is the most beautiful thing. A long table, fairy lights, Pinuaga wine, the sunset over the vines... We stayed three hours past dinner. That's what sobremesa is about.</p>
+      <div class="test-author">
+        <div class="test-avatar">C</div>
+        <div>
+          <div class="test-author-name">Carlos &amp; Ana</div>
+          <div class="test-author-detail">Toledo · Sobremesa Club</div>
+        </div>
+      </div>
+    </div>
+    <div class="test-card reveal d3">
+      <div class="test-stars">★★★★★</div>
+      <p class="test-text">I came alone and left with a group chat of 12 people. The "Strangers Connect" concept is genius. Great wine, great food, and you genuinely meet people you'd never have crossed paths with.</p>
+      <div class="test-author">
+        <div class="test-avatar">S</div>
+        <div>
+          <div class="test-author-name">Sara K.</div>
+          <div class="test-author-detail">Barcelona · Where Strangers Connect</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BOOK -->
+<section id="book">
+  <div class="book-img"></div>
+  <div class="book-content">
+    <p class="tag reveal">Reserve Your Experience</p>
+    <h2 class="h2 reveal">Ready to Visit<br>Pinuaga?</h2>
+    <p class="body reveal">Spots are limited and fill fast — especially at golden hour. Choose your experience and we'll take care of the rest.</p>
+    <div class="book-options reveal d2">
+      <div class="book-option selected" onclick="selectOption(this)">
+        <span class="book-option-icon">🌅</span>
+        <div class="book-option-text">
+          <h4>The Pinuaga Secret Table</h4>
+          <p>Exclusive · Limited seats · From €65</p>
+        </div>
+      </div>
+      <div class="book-option" onclick="selectOption(this)">
+        <span class="book-option-icon">🕯️</span>
+        <div class="book-option-text">
+          <h4>La Sobremesa Club</h4>
+          <p>Monthly dinner · Limited to 30 guests · From €85</p>
+        </div>
+      </div>
+      <div class="book-option" onclick="selectOption(this)">
+        <span class="book-option-icon">🤝</span>
+        <div class="book-option-text">
+          <h4>Where Strangers Connect</h4>
+          <p>Personalised · Matched guests · From €55</p>
+        </div>
+      </div>
+    </div>
+    <div class="book-btn-group reveal d3">
+      <button class="btn btn-wine" onclick="openModal()">Book Now →</button>
+      <a href="mailto:hola@pinuaga.es" class="btn btn-outline" style="color:var(--mid);border-color:rgba(0,0,0,.2)">Email Us</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <span class="nav-logo">Bodega Pinuaga</span>
+      <p>A family-owned organic winery in the heart of Castilla-La Mancha. Producing honest, terroir-driven wines since 1960. One hour from Madrid.</p>
+    </div>
+    <div class="footer-col">
+      <h5>Visit</h5>
+      <ul>
+        <li><a href="#experiences">Experiences</a></li>
+        <li><a href="#visit">Getting Here</a></li>
+        <li><a href="#book" onclick="openModal()">Book a Visit</a></li>
+        <li><a href="#">Private Events</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>About</h5>
+      <ul>
+        <li><a href="#story">Our Story</a></li>
+        <li><a href="#sustainability">Sustainability</a></li>
+        <li><a href="#">Our Wines</a></li>
+        <li><a href="#">Press</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Contact</h5>
+      <ul>
+        <li><a href="mailto:hola@pinuaga.es">hola@pinuaga.es</a></li>
+        <li><a href="tel:+34925000000">+34 925 000 000</a></li>
+        <li><a href="#">Instagram</a></li>
+        <li><a href="#">TikTok</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 Bodega Pinuaga · Castilla-La Mancha, Spain · All rights reserved</p>
+    <div class="footer-social">
+      <a href="#">Instagram</a>
+      <a href="#">TikTok</a>
+      <a href="#">Facebook</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+// NAV scroll
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 60);
+});
+
+// Reveal on scroll
+const revealEls = document.querySelectorAll('.reveal');
+const revObs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('up'); });
+}, { threshold: 0.1 });
+revealEls.forEach(el => revObs.observe(el));
+
+// Modal
+function openModal() {
+  document.getElementById('modal-overlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeModal() {
+  document.getElementById('modal-overlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+function closeModalOutside(e) {
+  if (e.target === document.getElementById('modal-overlay')) closeModal();
+}
+function selectTab(el) {
+  document.querySelectorAll('.modal-tab').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+}
+function selectOption(el) {
+  document.querySelectorAll('.book-option').forEach(o => o.classList.remove('selected'));
+  el.classList.add('selected');
+}
+
+// Hide sticky book when booking section visible
+const bookSection = document.getElementById('book');
+const stickyBtn = document.getElementById('sticky-book');
+const bookObs = new IntersectionObserver(entries => {
+  stickyBtn.style.opacity = entries[0].isIntersecting ? '0' : '1';
+  stickyBtn.style.pointerEvents = entries[0].isIntersecting ? 'none' : 'all';
+}, { threshold: 0.2 });
+bookObs.observe(bookSection);
+</script>
+</body>
+</html>
